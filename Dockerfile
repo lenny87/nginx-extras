@@ -1,11 +1,11 @@
-FROM alpine:3.12
+FROM alpine:3.22
 
 MAINTAINER Joao Gilberto Magalhaes
 
 WORKDIR /var/www/html
 
-ENV NGINX_VERSION 1.22.0
-ENV MORE_SET_HEADER_VERSION 0.33
+ENV NGINX_VERSION 1.28.0
+ENV MORE_SET_HEADER_VERSION 0.39
 
 RUN mkdir -p /var/www/html \
     && GPG_KEYS=B0F4253373F8F6F510D42178520A9993A1C052F8 \
@@ -76,12 +76,13 @@ RUN mkdir -p /var/www/html \
         geoip-dev \
         git \
         wget \
+        brotli \
     && cd /tmp/ \
     && curl -fSL https://github.com/openresty/headers-more-nginx-module/archive/v$MORE_SET_HEADER_VERSION.tar.gz -o $MORE_SET_HEADER_VERSION.tar.gz \
     && tar xvf $MORE_SET_HEADER_VERSION.tar.gz \
     && git clone https://github.com/arut/nginx-dav-ext-module.git /tmp/nginx-dav-ext-module \
     && git clone https://github.com/leev/ngx_http_geoip2_module.git /tmp/ngx_http_geoip2_module \
-    && git clone https://github.com/google/ngx_brotli.git /tmp/ngx_brotli \
+    && git clone --recurse-submodules https://github.com/google/ngx_brotli.git /tmp/ngx_brotli \
     && curl -fSL http://nginx.org/download/nginx-$NGINX_VERSION.tar.gz -o nginx.tar.gz \
     && curl -fSL http://nginx.org/download/nginx-$NGINX_VERSION.tar.gz.asc  -o nginx.tar.gz.asc \
     && export GNUPGHOME="$(mktemp -d)" \
