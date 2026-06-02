@@ -1,10 +1,10 @@
-FROM alpine:3.22
+FROM alpine:3.23
 
 MAINTAINER Joao Gilberto Magalhaes
 
 WORKDIR /var/www/html
 
-ENV NGINX_VERSION 1.28.0
+ENV NGINX_VERSION 1.30.2
 ENV MORE_SET_HEADER_VERSION 0.39
 
 RUN mkdir -p /var/www/html \
